@@ -1,0 +1,516 @@
+@import url('https://fonts.googleapis.com/css2?family=Shrikhand&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Prata&display=swap');
+
+/* General Reset & Smooth Scroll */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: #fff; /* Set a white fallback background */
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+.page-wrapper {
+  width: 100%;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 15px 40px 15px 40px;
+  position: fixed;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.534);
+  color: #fff;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.navbar.hidden {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+}
+.navbar .logo a {
+  font-family: 'Shrikhand', cursive;
+  font-size: 1.8rem;
+  color: #fff;
+  text-decoration: none;
+}
+.navbar .nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+.navbar .nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-family: 'Consolas', monospace;
+  transition: color 0.3s;
+  font-size: 1.1rem;
+}
+.navbar .nav-links a:hover {
+  color: #00bbd4b1;
+}
+.social-icons-item {
+  margin-left: 150px;
+}
+.social-icons {
+  display: right;
+  gap: 10px;
+}
+.social-icons img {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s;
+}
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 110;
+}
+
+/* Hero Section with Static Image */
+.hero {
+  height: 100vh;
+  background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/hero-image.jpeg');
+  background-size: cover;
+  position: fixed;
+  background-position: center bottom;
+  width: 100%;
+  z-index: 1;
+}
+
+/* --- NEW RULE ADDED --- */
+.hero-spacer {
+  height: 100vh;
+  position: relative;
+  z-index: 2;
+}
+
+/* Main Content Boxes */
+.main-box {
+  position: relative;
+  z-index: 10;
+  width: 80%;
+  max-width: 900px;
+  /* --- MODIFIED THIS LINE --- */
+  margin: 80px auto;
+  padding: 50px;
+  /* --- MODIFIED THIS LINE for transparency --- */
+  background: rgba(255, 255, 255, 0.15);
+  /* --- ADDED THIS LINE for the blur effect --- */
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+#about {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+#about.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.main-box h3 {
+  font-family: 'Shrikhand', cursive;
+  font-size: 2.2rem;
+  color: #020305;
+  text-transform: uppercase;
+}
+.main-box:hover h3 {
+  text-shadow: 0 0 12px rgba(83, 155, 203, 0.939);
+}
+.main-box p {
+  font-family: 'Georgia', serif;
+  font-size: 1.2rem;
+  color: #ffffff;
+  line-height: 1.6;
+}
+
+.content-wrapper-light, .projects-wrapper, #contact {
+    position: relative;
+    z-index: 10;
+}
+
+/* (The rest of your CSS file remains unchanged) */
+/* Skills Section with Canvas Background */
+.skill-section-wrapper { 
+  background-color: #000; 
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+.skill-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+.skill-section-wrapper .content-section {
+    position: relative;
+    z-index: 2;
+}
+.skill-section-wrapper .box-content { 
+  font-size: 1.2rem; 
+  line-height: 1.7; 
+  color: #f0f0f0; 
+  transition: transform 0.4s ease-in-out;
+}
+
+.skill-row.active .box-content { 
+  transform: translateX(0); 
+}
+
+.skill-section-wrapper .box-content p {
+  transition: transform 0.4s ease-in-out;
+}
+.skill-section-wrapper:hover .box-content p {
+  transform: scale(1.05);
+}
+
+.content-wrapper-light { background-color: #fff; }
+.content-section { display: flex; align-items: center; padding: 50px 10%; gap: 5%; }
+.content-section img { max-width: 40%; height: 500px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); object-fit: cover; }
+.content-section.image-right { flex-direction: row-reverse; }
+
+/* --- CINEMATIC ANIMATION STYLES --- */
+#photography { 
+  height: 250vh;
+  position: relative; 
+}
+.photography-sticky-container { 
+  position: sticky; 
+  top: 0; 
+  height: 100vh; 
+  width: 100%; 
+  z-index: 4;
+  background-color: #000; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  overflow: hidden; 
+}
+.photography-image { 
+  position: absolute; 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  transform: scale(1); 
+  opacity: 0; 
+  transition: opacity 1.5s ease-in-out;
+  border-radius: 20px; 
+}
+
+#photography.visible .photography-image {
+  opacity: 1;
+}
+
+.photography-main-title {
+  display: none;
+}
+
+.photography-intro-text {
+    color: #f0f0f0;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+.photography-intro-text.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#photography-gallery { 
+  background-color: #000; 
+  padding: 20px 0 80px 0; 
+  position: relative; 
+  z-index: 5;
+  margin-top: -100vh;
+}
+#photography-gallery .gallery-title { color: #f0f0f0; text-align: center; margin-bottom: 50px; }
+#photography-gallery .gallery-title h3 { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 2.5rem; }
+#photography-gallery .gallery-title p { font-family: 'Georgia', serif; font-size: 1.2rem; color: #ccc; margin-top: 10px; }
+.horizontal-scroll-container { display: flex; overflow-x: auto; padding: 20px 5%; gap: 30px; }
+
+.horizontal-scroll-container {
+  scrollbar-width: thin;
+  scrollbar-color: #00bbd4 #333; /* Darker track */
+}
+.horizontal-scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+.horizontal-scroll-container::-webkit-scrollbar-track {
+  background: #333; /* Darker track */
+  border-radius: 4px;
+}
+.horizontal-scroll-container::-webkit-scrollbar-thumb {
+  background-color: #00bbd4;
+  border-radius: 4px;
+}
+.horizontal-scroll-container::-webkit-scrollbar-thumb:hover {
+  background-color: #00eaff;
+}
+
+.gallery-item { flex: 0 0 auto; width: fit-content; background-color: #000000; border-radius: 15px; overflow: hidden; }
+.gallery-item img { display: block; } 
+.gallery-item p { color: #f0f0f0; } 
+
+.skill-row { opacity: 0; transition: opacity 1.2s ease; }
+.skill-row .box-content { transform: translateX(100vw); transition: transform 1.2s ease; }
+.skill-row img { transform: translateX(-100vw); transition: transform 1.2s ease; }
+.skill-row.image-right .box-content { transform: translateX(-100vw); }
+.skill-row.image-right img { transform: translateX(100vw); }
+.skill-row.active { opacity: 1; }
+.skill-row.active .box-content, .skill-row.active img { transform: translateX(0); }
+
+.projects-wrapper { background-color: #fff; padding: 20vh 5%; text-align: center; }
+.project-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 7vw; color: #2c3e50; text-transform: uppercase; letter-spacing: 5px; }
+.project-title .letter { display: inline-block; }
+.project-details { max-width: 1000px; margin: 60px auto 0; text-align: left; color: #333; font-family: 'Georgia', serif; font-size: 1.2rem; line-height: 1.7; }
+.project-details p {
+    transition: transform 0.4s ease;
+}
+.project-details p:hover {
+    transform: scale(1.03);
+}
+.project-details ul { list-style-position: outside; padding-left: 20px; }
+.project-details ul:hover {
+    transform: scale(1.03);
+}
+.project-details ul {
+    transition: transform 0.4s ease;
+}
+.project-details li { margin-bottom: 15px; }
+
+.project-details li:hover {
+    transform: scale(1.03) transform 0.4s ease;
+}
+.project-details li {
+    transition: transform 0.4s ease;
+}
+
+#contact { background: #f0f0f0; box-shadow: none; border-radius: 0; margin: 0; width: 100%; padding: 50px 10%; text-align: left; }
+#contact h3 { font-family: 'Shrikhand', cursive; font-size: 2.2rem; color: #22374c; }
+#contact p { font-family: 'Georgia', serif; font-size: 1.2rem; color: #000; }
+#contact a { color: #3498db; text-decoration: none; }
+#contact a:hover { color: #2980b9; }
+
+@media (max-width: 768px) {
+  /* ALL MOBILE STYLES ARE UNCHANGED AND CORRECT */
+  .hero { background-size: cover;
+  background-position: center;
+background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/mobile-image.jpeg'); }
+  .navbar { padding: 15px 20px; }
+  .navbar .logo a { font-size: 1.5rem; }
+  .navbar .nav-links { position: fixed; flex-direction: column; justify-content: center; align-items: center; gap: 40px; top: 0; right: -100%; width: 80%; height: 100vh; background-color: #000; transition: right 0.4s ease-in-out; z-index: 105; }
+  .navbar .nav-links.active { right: 0; }
+  .nav-links .social-icons-item { margin-left: 0; margin-top: 40px; }
+  .menu-toggle { display: flex; flex-direction: column; justify-content: space-around; width: 28px; height: 28px; }
+  .hamburger-line { width: 100%; height: 3px; background-color: #fff; border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
+  .menu-toggle.active .hamburger-line:nth-child(1) { transform: rotate(45deg) translate(7px, 7px); }
+  .menu-toggle.active .hamburger-line:nth-child(2) { opacity: 0; }
+  .menu-toggle.active .hamburger-line:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+  .project-title { font-size: 12vw; }
+  .main-box { width: 90%; padding: 25px; margin-bottom: 60px; }
+  .main-box h3 { font-size: 1.8rem; }
+  .main-box p { font-size: 1rem; }
+  .skill-section-wrapper { padding: 20px 0; }
+  .content-section { flex-direction: column; padding: 0; gap: 0; background-color: rgba(26, 26, 26, 0.8); border-radius: 15px; margin: 0 5% 20px 5%; overflow: hidden; }
+  .content-section img { max-width: 100%; width: 100%; height: 250px; border-radius: 15px 15px 0 0; box-shadow: none; margin-top: 0; object-fit: contain; background-color: #1a1a1a; }
+  .skill-row.image-right { flex-direction: column; }
+  .skill-section-wrapper .box-content { padding: 25px; font-size: 1rem; line-height: 1.6; text-align: center; }
+  #photography { height: 120vh; }
+  .photography-sticky-container { height: 60vh; }
+  .photography-image { width: 90%; height: 90%; object-fit: contain; border-radius: 10px !important; }
+   .photography-main-title {
+    display: block;             /* This makes the title visible */
+    font-size: 15vw;            /* Adjusts the font size for mobile */
+    top: 30%;                   /* Repositions it within the smaller container */
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+  #photography-gallery { margin-top: -60vh; padding-top: 20px; }
+  .photography-intro-text { font-size: 1rem; padding: 0 20px; margin-bottom: 30px; color: #f0f0f0; }
+  .gallery-item { width: 280px; }
+  .gallery-item img { width: 100%; height: 200px; object-fit: contain; background-color: #000000; }
+  .gallery-item p { text-align: center; font-size: 0.9rem; padding: 20px; max-width: 100%; line-height: 1.5; }
+  .projects-wrapper { padding: 80px 5%; }
+  .project-details { font-size: 1rem; }
+}
+
+@media (min-width: 769px) {
+  .gallery-item img { height: 450px; width: auto; }
+  .gallery-item p { font-size: 1rem; line-height: 1.5; max-width: 600px; padding: 20px; text-align: left; }
+  .content-section img { opacity: 0.85; transition: opacity 0.3s ease-in-out; }
+  .skill-section-wrapper:hover .content-section img { opacity: 1; }
+
+  /* --- NEW & IMPROVED CINEMATIC ANIMATION STYLES --- */
+  .photography-main-title {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -70%);   
+    font-family: 'Prata', serif;
+    font-size: 10vw;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.9);
+    z-index: 6; 
+    opacity: 0;
+    letter-spacing: 5px;
+    transition: none;
+  }
+
+  .photography-image {
+    transition: opacity 1.5s ease-in-out;
+  }
+  .photography-intro-text {
+    transition: none; 
+  }
+}
+/* --- Add this entire block to the end of your style.css file --- */
+
+@media (min-width: 769px) {
+
+
+ /* Individual gallery item edits using nth-child */
+.horizontal-scroll-container .gallery-item:nth-child(1) img {
+  margin: 0 auto;
+  object-fit: cover;
+}
+.horizontal-scroll-container .gallery-item:nth-child(1) p {
+    max-width: 355px;
+    margin: 10px auto 0;
+    text-align: center;
+    margin-left: -10px;
+    margin-right: auto;
+    margin-top: 5px;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+
+.horizontal-scroll-container .gallery-item:nth-child(2) img {
+  margin: 0 auto;
+  object-fit: cover;
+  padding-right: 30px;
+  padding-left: 30px;
+}
+.horizontal-scroll-container .gallery-item:nth-child(2) p {
+    max-width: 370px;
+    margin: 10px auto 0;
+    text-align: center;
+    margin-left: 10px;
+    margin-right: auto;
+    margin-top: 5px;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+
+.horizontal-scroll-container .gallery-item:nth-child(3) img {
+  margin: 0 auto;
+  object-fit: cover;
+  padding-right: 30px;
+}
+.horizontal-scroll-container .gallery-item:nth-child(3) p {
+    max-width: 650px;
+    margin: 10px auto 0;
+    text-align: center;
+    margin-left: -28px;
+    margin-right: auto;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+  .horizontal-scroll-container .gallery-item:nth-child(4) {
+  margin: 0 auto;
+  object-fit: cover;
+  padding-right: 30px;
+  }
+ .horizontal-scroll-container .gallery-item:nth-child(4) p {
+    max-width: 375px;
+    margin: 10px auto 0;
+    text-align: center;
+    margin-left: -18px;
+    margin-right: auto;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+  
+  .horizontal-scroll-container .gallery-item:nth-child(5) img {
+  margin: 0 auto;
+  object-fit: cover;
+  padding-right: 30px;
+  }
+   .horizontal-scroll-container .gallery-item:nth-child(5) p {
+    max-width: 450px;
+    margin: 10px auto 0;
+    text-align: center;
+    margin-left: -20px;
+    margin-right: auto;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+  .horizontal-scroll-container .gallery-item:nth-child(6) img {
+  margin: 0 auto;
+  object-fit: cover;
+  padding-right: 30px;
+  }
+  .horizontal-scroll-container .gallery-item:nth-child(6) p {
+    max-width: 380px;
+    margin: 10px auto 0;
+    text-align: center;
+    margin-left: -20px;
+    margin-right: auto;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #ccc;
+}
+}
+ @media (min-width: 769px) {
+  .hero {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/hero-image.jpeg');
+  }
+}

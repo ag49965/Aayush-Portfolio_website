@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aayush Gaur | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <header>
+      <nav class="navbar">
+        <div class="logo"><a href="#">Aayush Gaur</a></div>
+        
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#photography">Photography</a></li>
+          <li><a href="#projects">Personal Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+          
+          <li class="social-icons-item">
+            <div class="social-icons">
+              <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram Profile">
+                <img src="icons/instagram.png" alt="Instagram">
+              </a>
+              <a href="https://www.linkedin.com/in/aayush-gaur-0909s0202s1515" target="_blank" aria-label="LinkedIn Profile">
+                <img src="icons/linkedin.png" alt="LinkedIn">
+              </a>
+            </div>
+          </li>
+        </ul>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </button>
+      </nav>
+    </header>
+
+    <section class="hero"></section>
+
+    <section class="hero-spacer"></section>
+
+    <main>
+      <section id="about" class="main-box">
+        <h3>About Me</h3>
+        <p>
+          Hi, I’m Aayush Gaur. I’m someone who loves exploring technology, creativity, and new ideas. 
+          My journey has always been about learning, experimenting, and finding better ways to solve problems. 
+          Whether it’s working with digital tools, building projects, or simply sharing knowledge, I believe 
+          in keeping things simple, useful, and impactful. Beyond work, I enjoy diving into new experiences 
+          that help me grow and connect with people. This website is a small reflection of who I am, what I do, 
+          and the vision I carry forward. Thanks for stopping by—I’m excited to share more with you here.
+        </p>
+      </section>
+
+      <section id="skills" class="skill-section-wrapper">
+        <canvas class="skill-canvas"></canvas>
+        <div class="content-section skill-row">
+            <img src="images/front-end.png" alt="Front-end Development">
+            <div class="box-content">
+              <p>I build the part of the website that you see and interact with. Using tools like JavaScript and CSS, I create clean layouts that work perfectly on any device, from phones to desktops. I enjoy adding features like the smooth scrolling and animations you see on this page to make the experience feel alive and easy to use.</p>
+            </div>
+        </div>
+      </section>
+      
+      <section class="skill-section-wrapper">
+        <canvas class="skill-canvas"></canvas>
+        <div class="content-section skill-row image-right">
+            <img src="images/back-end.png" alt="Back-end Development">
+            <div class="box-content">
+              <p>The back-end is the hidden engine that makes a website smart. My skills in technologies like Node.js allow me to build the parts that you don't see, like saving user information in a database or making sure different features of the site can communicate with each other securely and efficiently.</p>
+            </div>
+        </div>
+      </section>
+
+      <section class="skill-section-wrapper">
+        <canvas class="skill-canvas"></canvas>
+        <div class="content-section skill-row">
+            <img src="images/ai.png" alt="AI and Chatbots">
+            <div class="box-content">
+              <p>I love using AI to make websites more helpful and interactive. This involves creating smart chatbots that can understand questions and have conversations with users. It's all about teaching the website to communicate in a more human way, making it easier for people to find what they need.</p>
+            </div>
+        </div>
+      </section>
+      
+      <div class="content-wrapper-light">
+        <section id="photography">
+          <div class="photography-sticky-container">
+            <h2 class="photography-main-title">PHOTOGRAPHY</h2>
+            <img src="images/photography-fading.jpg" alt="Photography" class="photography-image">
+          </div>
+        </section>
+        
+        <section id="photography-gallery">
+          <div class="photography-intro-text">
+            <p>Capturing moments, one frame at a time. My passion for photography lies in finding the extraordinary in the ordinary, telling stories without words, and preserving the fleeting beauty of the world around us.</p>
+          </div>
+          <div class="gallery-title">
+            <h3>My Photography Gallery</h3>
+            <p>A collection of some of my favorite shots, showcasing various themes and moods.</p>
+          </div>
+          <div class="horizontal-scroll-container">
+            <div class="gallery-item">
+              <img src="images/img-1.JPG" alt="Holi Colors on Face">
+              <p>The raw texture of joy. This is the moment a face becomes a canvas during the festival of Holi.</p>
+            </div>
+            <div class="gallery-item">
+              <img src="images/img-2.JPG" alt="Taj Mahal Palace Hotel">
+              <p>The iconic Taj Mahal Palace stands with timeless grandeur under a dramatic, bird-filled sky.</p>
+            </div>
+            <div class="gallery-item">
+              <img src="images/img-3.JPG" alt="Water Droplets on Red Fabric">
+              <p>Countless tiny water droplets scattered across a rich, crimson fabric, each one a miniature lens.</p>
+            </div>
+            <div class="gallery-item">
+              <img src="images/img-4.JPG" alt="Oil and Water Bubbles">
+              <p>The beautiful chaos of oil and water, a universe of shimmering teal droplets.</p>
+            </div>
+            <div class="gallery-item">
+              <img src="images/img-5.JPG" alt="Cactus from Above">
+              <p>Seen from above, this cactus reveals its perfect, resilient geometry and starburst pattern.</p>
+            </div>
+            <div class="gallery-item">
+              <img src="images/img-6.jpg" alt="Ornate Chandelier">
+              <p>A magnificent crystal chandelier below a ceiling alive with a stunning mosaic dome.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="projects-wrapper" id="projects">
+        <h3 class="project-title">Personal Projects</h3>
+        <div class="project-details">
+          <p>Here are some of the key technologies and concepts I enjoy working with in my personal projects, which allow me to experiment, learn, and build new things from the ground up.</p>
+          <ul>
+            <li>Full-stack applications using the MERN stack (MongoDB, Express, React, Node.js).</li>
+            <li>Developing and consuming RESTful APIs for data communication.</li>
+            <li>Implementing interactive, single-page applications with complex state management.</li>
+            <li>Exploring data visualization libraries to create insightful dashboards.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-box">
+        <h3>Contact Me</h3>
+        <p>Feel free to reach out! I'm always open to discussing new projects, creative ideas, or opportunities to be part of an ambitious vision.</p>
+        <p>Email: aayushgaur092002@gmail.com</p>
+        <p>Phone Number: 9560382540</p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/aayush-gaur-0909s0202s1515" target="_blank">Aayush Gaur</a></p>
+      </section>
+    </main>
+
+  </div> 
+  <script src="script.js"></script>
+</body>
+</html>
